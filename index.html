@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#3ab4ff;--red:#ff4a36;--gold:#e8b85a;--sl:#e9e9ee;--sd:#2b2e3b;--wo:#00152b;--bo:#2b0600;--wg:rgba(58,180,255,.6);--bg:rgba(255,74,54,.6)}
+:root{--tilt:40deg;--blue:#3ab4ff;--red:#ff4a36;--gold:#e8b85a;--sl:#e9e9ee;--sd:#2b2e3b;--wo:#00152b;--bo:#2b0600;--wg:rgba(58,180,255,.6);--bg:rgba(255,74,54,.6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#02030a;overflow:hidden;font-family:Rajdhani,system-ui,sans-serif;color:#e8f1ff;user-select:none;-webkit-user-select:none;touch-action:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -29,8 +29,8 @@ html,body{margin:0;height:100%;background:#02030a;overflow:hidden;font-family:Ra
 .caps{min-height:18px;margin-top:4px;font-size:15px;line-height:18px;letter-spacing:-1px;color:#cfd8ff;white-space:nowrap;overflow:hidden}
 @keyframes pulse{to{transform:scale(1.08);text-shadow:0 0 18px #ff2a1a}}
 .status{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translateX(-50%);font-family:Orbitron;font-size:12px;letter-spacing:.2em;color:#aab6d8;text-transform:uppercase;pointer-events:none;z-index:5;text-shadow:0 0 8px #000}
-.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);display:flex;gap:8px;z-index:6;padding:6px;border-radius:16px;background:rgba(6,10,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08)}
-.dock button{width:48px;height:44px;border-radius:11px;border:1px solid rgba(120,170,255,.25);background:rgba(20,30,70,.6);color:#dfe9ff;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);display:flex;gap:5px;z-index:6;padding:6px;border-radius:16px;background:rgba(6,10,28,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08)}
+.dock button{width:43px;height:44px;border-radius:11px;border:1px solid rgba(120,170,255,.25);background:rgba(20,30,70,.6);color:#dfe9ff;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
 .dock button span{font-size:8.5px;font-family:Orbitron;letter-spacing:.06em;opacity:.75}
 .dock button:active{transform:scale(.94)}
 .dock button.off{opacity:.45}
@@ -63,22 +63,28 @@ html,body{margin:0;height:100%;background:#02030a;overflow:hidden;font-family:Ra
 .moves table{width:100%;border-collapse:collapse}.moves td{padding:2px 4px}.moves td:first-child{color:#7f8db5;width:28px}
 .moves td.w{color:#9fd8ff}.moves td.b{color:#ffb2a6}
 .result{font-family:Orbitron;font-weight:900;font-size:26px;text-align:center;letter-spacing:.06em;margin:4px 0 6px}
+.opts button small{display:block;font-size:9px;opacity:.65;letter-spacing:.04em;margin-top:2px}
 .reason{text-align:center;color:#a9b6dc;letter-spacing:.15em;text-transform:uppercase;font-size:13px}
 .hint{text-align:center;color:#7f8db5;font-size:12px;margin-top:12px;letter-spacing:.05em}
-#b2wrap{position:fixed;left:50%;top:calc(50% + 14px + (env(safe-area-inset-top) - env(safe-area-inset-bottom))/2);--sz:min(96vw,calc(100vh - 212px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));width:var(--sz);height:var(--sz);transform:translate(-50%,-50%);z-index:3}
-#b2d{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid #c9a35a;border-radius:6px;box-shadow:0 0 30px -6px rgba(90,160,255,.5),0 0 0 1px #000;overflow:hidden;touch-action:none}
-#fx2d{position:absolute;inset:3px;pointer-events:none;z-index:4}
+#b2wrap{position:fixed;left:calc(50% - 14px);top:calc(50% + 14px + (env(safe-area-inset-top) - env(safe-area-inset-bottom))/2);--sz:min(82vw,calc(100vh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));width:var(--sz);height:var(--sz);transform:translate(-50%,-46%) perspective(1100px) rotateX(var(--tilt));transform-style:preserve-3d;z-index:3}
+#b2d{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid #c9a35a;border-radius:6px;box-shadow:0 7px 0 #8a6a2a,0 12px 0 #4a3813,0 26px 30px rgba(0,0,0,.65),0 0 40px -6px rgba(90,160,255,.45);transform-style:preserve-3d;touch-action:none}
+#tiltCtl{position:fixed;right:4px;top:50%;transform:translateY(-50%);height:min(38vh,260px);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:6;padding:8px 2px;border-radius:14px;background:rgba(6,10,28,.55);border:1px solid rgba(120,170,255,.2)}
+#tiltCtl i{font-style:normal;font-size:11px;color:#9fb6ff;opacity:.8;font-family:Orbitron}
+#tilt{writing-mode:vertical-lr;direction:ltr;flex:1;width:26px;margin:0;accent-color:#6db3ff;touch-action:none}
+#fx2d{position:absolute;inset:3px;pointer-events:none;z-index:4;transform-style:preserve-3d}
 #b2wrap.shake{animation:sh .35s}
-@keyframes sh{20%{transform:translate(calc(-50% - 6px),calc(-50% + 2px))}40%{transform:translate(calc(-50% + 5px),calc(-50% - 2px))}60%{transform:translate(calc(-50% - 3px),calc(-50% + 1px))}80%{transform:translate(calc(-50% + 2px),-50%)}}
+@keyframes sh{20%{translate:-6px 2px}40%{translate:5px -2px}60%{translate:-3px 1px}80%{translate:2px 0}}
 body.flat{background:radial-gradient(ellipse at 15% 30%,rgba(40,90,255,.35),transparent 55%),radial-gradient(ellipse at 85% 70%,rgba(255,60,50,.3),transparent 55%),#03040c}
-.sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transform-style:preserve-3d;transform:translateZ(1px)}
+.shw{position:absolute;left:14%;right:14%;top:52%;height:34%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
 .sq.l{background-color:var(--sl)}.sq.d{background-color:var(--sd)}
 .sq.last.l{background-color:#f1dc7e}.sq.last.d{background-color:#7d6e26}
 .sq.sel{box-shadow:inset 0 0 0 3px #35f0a0}
 .sq.chk{background-image:radial-gradient(circle,#ff3b30 0%,rgba(255,59,48,.65) 40%,transparent 75%)}
-.pz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--sz)/8*.8);line-height:1;font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans","Noto Sans Symbols2",sans-serif;pointer-events:none;will-change:transform;z-index:2}
-.pz.w{color:var(--pw,#3ab4ff);text-shadow:0 0 1px var(--wo),0 0 2px var(--wo),0 1px 0 var(--wo),0 0 10px var(--wg)}
-.pz.b{color:var(--pb,#ff4a36);text-shadow:0 0 1px var(--bo),0 0 2px var(--bo),0 1px 0 var(--bo),0 0 10px var(--bg)}
+.pz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--sz)/8*.8);line-height:1;font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans","Noto Sans Symbols2",sans-serif;pointer-events:auto;z-index:2;transform-origin:50% 78%;transform:rotateX(calc(-1*var(--tilt)));filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}
+.pz{align-items:flex-end;padding-bottom:7%}.pcs{width:78%;height:auto;overflow:visible}.pcs .fillp{fill:currentColor}.pcs .shade path,.pcs .shade circle,.pcs .shade ellipse{fill:url(#pcShade)}.pcs .rim{fill:none;stroke:var(--out);stroke-width:2.2;stroke-linejoin:round}.pcs .ln{fill:none;stroke:var(--out);stroke-width:2.5;stroke-linecap:round}.pcs .eye{fill:var(--out)}
+.pz.w{color:var(--pw,#3ab4ff);--out:var(--wo);filter:drop-shadow(0 3px 2px rgba(0,0,0,.55)) drop-shadow(0 0 3px var(--wg))}
+.pz.b{color:var(--pb,#ff4a36);--out:var(--bo);filter:drop-shadow(0 3px 2px rgba(0,0,0,.55)) drop-shadow(0 0 3px var(--bg))}
 .pz.ghost{animation:ghost .5s ease-out forwards}
 @keyframes ghost{to{transform:scale(1.7) rotate(25deg);opacity:0;filter:blur(4px)}}
 .fxc{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center}
@@ -99,6 +105,8 @@ body.flat{background:radial-gradient(ellipse at 15% 30%,rgba(40,90,255,.35),tran
 </head>
 <body>
 <canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="pcShade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".28" stop-color="#000" stop-opacity=".08"/><stop offset=".4" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs></svg>
+<div id="tiltCtl" class="hidden"><i>⊤</i><input id="tilt" type="range" min="0" max="65" step="1" orient="vertical" aria-label="Board angle"><i>⊥</i></div>
 <div id="b2wrap" class="hidden"><div id="b2d"></div><div id="fx2d"></div></div>
 <div id="vig"></div><div id="flash"></div>
 
@@ -112,7 +120,7 @@ body.flat{background:radial-gradient(ellipse at 15% 30%,rgba(40,90,255,.35),tran
 <div class="dock">
   <button id="bNew">⟳<span>NEW</span></button>
   <button id="bUndo">↶<span>UNDO</span></button>
-  <button id="bView">▦<span>2D</span></button>
+  <button id="bView">▦<span>2.5D</span></button>
   <button id="bFlip">⇅<span>FLIP</span></button>
   <button id="bMoves">☰<span>MOVES</span></button>
   <button id="bSet">⚙<span>SETTINGS</span></button>
@@ -127,23 +135,24 @@ body.flat{background:radial-gradient(ellipse at 15% 30%,rgba(40,90,255,.35),tran
     <div class="opts" id="oMode"><button data-v="2p" class="sel">2 Players</button><button data-v="ai">vs Computer</button></div>
     <div id="aiOpts" class="hidden">
       <div class="lbl">Difficulty</div>
-      <div class="opts" id="oDiff"><button data-v="1">Easy</button><button data-v="2" class="sel">Normal</button><button data-v="3">Hard</button></div>
+      <div class="opts" id="oDiff"><button data-v="1">Rookie<small>≈400</small></button><button data-v="2">Beginner<small>≈800</small></button><button data-v="3" class="sel">Club<small>≈1200</small></button><button data-v="4">Advanced<small>≈1600</small></button><button data-v="5">Expert<small>≈2000</small></button></div>
       <div class="lbl">You play</div>
       <div class="opts" id="oSide"><button data-v="w" class="sel">Blue (first)</button><button data-v="b">Red</button></div>
     </div>
     <div class="lbl">Time control</div>
     <div class="opts" id="oTime"><button data-v="60,0">1 min</button><button data-v="180,2">3 | 2</button><button data-v="300,0" class="sel">5 min</button><button data-v="600,0">10 min</button><button data-v="900,10">15 | 10</button><button data-v="0,0">No clock</button></div>
     <button class="go" id="start">START</button>
+    <button class="go alt" id="startPz">DAILY PUZZLE &middot; MATE IN 2</button>
     <button class="go alt hidden" id="resume">RESUME GAME</button>
     <button class="go alt hidden" id="resumeSaved">CONTINUE SAVED GAME</button>
-    <div class="hint">Tap a piece, then a green dot (red ring = capture). In 3D, drag to orbit and pinch to zoom. Switch to 2D anytime with the ▦ button.</div>
+    <div class="hint">Tap a piece, then a green dot (red ring = capture). Slide the bar on the right to tip the board, all the way up for a top-down view.</div>
   </div>
 </div>
 
 <div class="overlay hide" id="setOv">
   <div class="panel">
     <div class="title" style="font-size:22px">SETTINGS</div>
-    <div class="lbl">View</div><div class="opts" id="pView"><button data-v="3d">3D</button><button data-v="2d">2D (flat)</button></div>
+    <div class="lbl">View</div><div class="opts" id="pView"><button data-v="3d">3D</button><button data-v="2d">2.5D (tilted)</button></div>
     <div class="lbl">Piece set</div><div class="opts" id="pPieces">
       <button data-v="neon"><i class="sw" style="background:#3ab4ff"></i><i class="sw" style="background:#ff4a36"></i>Neon</button>
       <button data-v="classic"><i class="sw" style="background:#f2f2f2"></i><i class="sw" style="background:#1a1a1e"></i>Classic</button>
@@ -172,6 +181,7 @@ body.flat{background:radial-gradient(ellipse at 15% 30%,rgba(40,90,255,.35),tran
   <div class="panel">
     <div class="result" id="endTitle"></div>
     <div class="reason" id="endReason"></div>
+    <button class="go hidden" id="nextPz">NEXT PUZZLE</button>
     <button class="go" id="again">PLAY AGAIN</button>
     <button class="go alt" id="view">VIEW BOARD</button>
   </div>
@@ -317,10 +327,13 @@ function negamax(s,depth,al,be,ply){
   return al;
 }
 function bestMove(s,level){
-  const depth=level+1; const ms=order(legal(s)); let best=null,bv=-Infinity;
-  const margin=level===1?100:10;
+  // level 1 Rookie, 2 Beginner, 3 Club, 4 Advanced, 5 Expert
+  const L=legal(s); if(!L.length)return null;
+  if(level===1&&Math.random()<.5)return L[Math.floor(Math.random()*L.length)];
+  const depth=[0,1,1,2,3,4][level]||2, noise=[0,60,90,45,6,6][level]||6;
+  const ms=order(L); let best=null,bv=-Infinity; const margin=noise>20?100:10;
   for(const m of ms){let v=-negamax(makeMove(s,m),depth-1,-Infinity,-(bv-margin),1);
-    if(Math.abs(v)<50000) v+=level===1?Math.random()*90-45:Math.random()*6;
+    if(Math.abs(v)<50000) v+=Math.random()*noise*2-noise;
     if(v>bv){bv=v;best=m;}}
   return best;
 }
@@ -332,6 +345,27 @@ function perft(s,d){if(d===0)return 1;let n=0;for(const m of legal(s))n+=perft(m
 if(!window.THREE){document.body.innerHTML='<p style="color:#fff;padding:30px;font-family:sans-serif">Could not load the 3D engine. Check your connection and reload.</p>';return;}
 const $=id=>document.getElementById(id);
 const NAME={p:'Pawn',n:'Knight',b:'Bishop',r:'Rook',q:'Queen',k:'King'};
+/*SVGPIECES*/
+const PCP={ // right-half profiles (x offset from centre, y), mirrored into a full silhouette
+ p:[[0,40],[9,44],[11,52],[17,82],[25,94],[27,100],[34,104],[34,110],[38,114],[38,118]],
+ b:[[0,16],[5,18],[11,28],[13,40],[8,52],[10,60],[18,92],[28,100],[28,108],[36,112],[38,118]],
+ q:[[0,28],[9,26],[19,10],[22,32],[15,46],[10,62],[16,88],[27,98],[29,108],[38,114],[38,118]],
+ k:[[0,30],[13,28],[17,42],[11,58],[13,84],[26,98],[28,108],[38,114],[38,118]]
+};
+function latheP(pts){const r=pts.map(([x,y])=>`${50+x},${y}`),l=pts.slice().reverse().map(([x,y])=>`${50-x},${y}`);return 'M'+r.concat(l).join(' L')+'Z';}
+const PCD={
+ p:latheP(PCP.p), b:latheP(PCP.b), q:latheP(PCP.q), k:latheP(PCP.k),
+ r:'M22 12 L36 12 L36 22 L44 22 L44 12 L56 12 L56 22 L64 22 L64 12 L78 12 L78 28 L70 34 L70 84 L78 96 L78 106 L86 112 L86 118 L14 118 L14 112 L22 106 L22 96 L30 84 L30 34 L22 28 Z',
+ n:'M64 8 C52 8 38 20 28 44 L18 54 L22 64 L34 62 L44 54 C46 68 34 82 30 98 L28 108 L36 112 L36 118 L82 118 L82 112 L74 108 C76 84 84 60 78 40 C76 24 72 14 64 8 Z'
+};
+const PCX={ // extra details drawn on top
+ p:'<circle cx="50" cy="32" r="14"/><ellipse cx="50" cy="52" rx="19" ry="5"/>',
+ b:'<circle cx="50" cy="9" r="6"/><path d="M43 32 L57 20" class="ln"/><ellipse cx="50" cy="62" rx="19" ry="5"/>',
+ q:'<circle cx="31" cy="10" r="5"/><circle cx="69" cy="10" r="5"/><circle cx="50" cy="14" r="6"/>',
+ k:'<path d="M46 2h8v10h8v8h-8v10h-8V20h-8v-8h8z"/>',
+ r:'', n:'<circle cx="52" cy="26" r="3" class="eye"/><path d="M66 16 C70 30 74 44 72 56" class="ln"/>'
+};
+function pieceSVG(t){const g=t==='p'?'<g transform="translate(50 118) scale(.7) translate(-50 -118)">':'<g>';return `<svg class="pcs" viewBox="0 0 100 120" aria-hidden="true">${g}<path class="fillp" d="${PCD[t]}"/>${PCX[t].replace(/<(circle|path|ellipse)/g,'<$1 class="fillp"').replace(/class="fillp" class="/g,'class="')}<g class="shade"><path d="${PCD[t]}"/>${PCX[t]}</g><path class="rim" d="${PCD[t]}"/></g></svg>`;}
 const GLYPH={w:{p:'♙',n:'♘',b:'♗',r:'♖',q:'♕',k:'♔'},b:{p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'}};
 const PIECE_SETS={
   neon:{w:{hex:'#3ab4ff',rim:'#3ab4ff',out:'#00152b',name:'Blue'},b:{hex:'#ff4a36',rim:'#ff4a36',out:'#2b0600',name:'Red'},emi:.35,op:.86},
@@ -578,7 +612,7 @@ function toast(text,color){const d=document.createElement('div');d.className='to
 
 // ---------- game state ----------
 let S, hist=[], keys=[], sel=-1, selMoves=[], legalNow=[], over=null, started=false;
-let cfg={mode:'2p',diff:2,side:'w',time:300,inc:0};
+let cfg={mode:'2p',diff:3,side:'w',time:300,inc:0};
 let clock={w:0,b:0}, clockRunning=false, lastTick=0, lastWarnSec={w:99,b:99}, warned30={w:false,b:false};
 let busy=false, aiThinking=false, autoCam=false, gameId=0, view2D=false, labelMode='edges', resignArm=false;
 const isAI=c=>cfg.mode==='ai'&&c!==cfg.side;
@@ -622,8 +656,9 @@ function newGame(quiet){
   for(const [,m] of meshes)pieceGroup.remove(m);meshes.clear();syncMeshes();
   clock={w:cfg.time*1000,b:cfg.time*1000};clockRunning=false;lastWarnSec={w:99,b:99};warned30={w:false,b:false};
   lastTiles.forEach(t=>t.visible=false);checkTile.visible=false;legalNow=legal(S);
-  $('nw').textContent=cfg.mode==='ai'?(cfg.side==='w'?'You':'Computer'):SIDE.w;
-  $('nb').textContent=cfg.mode==='ai'?(cfg.side==='b'?'You':'Computer'):SIDE.b;
+  const cn=LEVELS[cfg.diff]?LEVELS[cfg.diff][0]+' '+LEVELS[cfg.diff][1]:'Computer',me='You '+getRating();
+  $('nw').textContent=cfg.mode==='ai'?(cfg.side==='w'?me:cn):SIDE.w;
+  $('nb').textContent=cfg.mode==='ai'?(cfg.side==='b'?me:cn):SIDE.b;
   setView(cfg.mode==='ai'?cfg.side:'w',false);
   started=true;updateHUD();
   if(quiet)return;
@@ -667,7 +702,7 @@ function play(m){
     if(m.p.t==='n')SFX.knight(); else if(m.p.t==='q')SFX.queen(); else if(m.p.t==='r')SFX.rook(); else SFX.move();
     render2D(m);
     if(m.cap){const big=m.cap.t==='q'||m.cap.t==='r';
-      fx2(m.capSq,`<span class="pz ${m.cap.c} ghost">${GLYPH.b[m.cap.t]}\uFE0E</span>`,600);
+      fx2(m.capSq,`<span class="pz ${m.cap.c} ghost">${pieceSVG(m.cap.t)}</span>`,600);
       setTimeout(()=>{if(gid!==gameId)return;shatter2D(m.capSq,CSS[m.cap.c]);SFX.capture(big);flashScreen(CSS[m.cap.c],big?.3:.15);shake2D();
         if(m.cap.t==='q')banner('QUEEN DOWN',CSS[c],NAME[m.p.t]+' strikes');else toast(`⚔ ${NAME[m.cap.t].toUpperCase()} ELIMINATED`,CSS[c]);},170);}
     setTimeout(()=>{if(gid!==gameId)return;
@@ -730,7 +765,14 @@ function finishMove(m,before){
   busy=false;updateHUD();
   if(!over){ if(autoCam&&cfg.mode==='2p')setView(S.turn,true); maybeAI(); }
 }
+const LEVELS={1:['Rookie',400],2:['Beginner',800],3:['Club',1200],4:['Advanced',1600],5:['Expert',2000]};
+function getRating(){try{return +localStorage.getItem('nebulaRating')||800;}catch(e){return 800;}}
+function applyRating(winner){ // Elo vs the chosen computer level
+  if(cfg.mode!=='ai')return null;const opp_=LEVELS[cfg.diff]?LEVELS[cfg.diff][1]:1200,r=getRating();
+  const score=winner?(winner===cfg.side?1:0):.5,exp=1/(1+Math.pow(10,(opp_-r)/400)),nr=Math.max(100,Math.round(r+32*(score-exp)));
+  try{localStorage.setItem('nebulaRating',nr);}catch(e){}return {old:r,nr};}
 function endGame(winner,reason){
+  const rt=applyRating(winner);window._rt=rt;if(pz&&winner)window._pst=pzSolved();
   over={winner,reason};try{localStorage.removeItem('nebulaChessSave');}catch(e){}clockRunning=false;checkTile.visible=false;$('vig').classList.remove('on');
   if(winner){
     const loser=opp(winner),ks=kingSq(S,loser);const kp=sqPos(ks);SFX.mate();shake(.5);flashScreen(CSS[winner],.6);
@@ -742,15 +784,47 @@ function endGame(winner,reason){
     const az0=camAz;tween(4000,k=>{camAz=az0+easeOut(k)*Math.PI*2;});
   } else {SFX.draw();banner('DRAW','#d8e0ff',reason);}
   setTimeout(()=>{
-    $('endTitle').textContent=winner?((cfg.mode==='ai'?(winner===cfg.side?'YOU WIN':'COMPUTER WINS'):(SIDE[winner].toUpperCase()+' WINS'))):'DRAW';
+    $('nextPz').classList.toggle('hidden',!pz);
+    $('endTitle').textContent=pz?(winner?'PUZZLE SOLVED':'DRAW'):winner?((cfg.mode==='ai'?(winner===cfg.side?'YOU WIN':'COMPUTER WINS'):(SIDE[winner].toUpperCase()+' WINS'))):'DRAW';
     $('endTitle').style.color=winner?CSS[winner]:'#e0e6ff';$('endTitle').style.textShadow=`0 0 18px ${winner?CSS[winner]:'#88a'}`;
-    $('endReason').textContent=reason;$('endOv').classList.remove('hide');},2600);
+    $('endReason').textContent=pz?(winner?('Mate in 2  ·  streak '+(window._pst?window._pst.streak:1)+' day(s)'):reason):reason+(rt?`  ·  RATING ${rt.nr} (${rt.nr>=rt.old?'+':''}${rt.nr-rt.old})`:'');$('endOv').classList.remove('hide');},2600);
   updateHUD();
 }
+
+// ---------- puzzles (mate in 2) ----------
+const PUZZLES=[{"fen":"6k1/1pn4r/5p1p/p3p1pP/P5P1/1P1PK3/R5b1/7q b - - 0 1","from":7,"to":4,"promo":null},{"fen":"rnbqk2r/p2p1p2/6p1/1Pp1p2p/1P1b4/R2P1K2/2P1B1PP/1NB3NR b - - 0 1","from":59,"to":31,"promo":null},{"fen":"1rb1k3/2pp3Q/1pn2p2/4p1p1/P1B1P3/7P/P1PN1PPR/R1BK2N1 w - - 0 1","from":55,"to":53,"promo":null},{"fen":"rnb2bnr/2qppkp1/1p5p/p1p2P2/5P2/1PPP4/P4NPP/RNBQKBR1 w - - 0 1","from":3,"to":39,"promo":null},{"fen":"1k1n4/p3Q3/3p4/1P6/2NPP3/2P5/1P2K2p/2R5 w - - 0 1","from":52,"to":59,"promo":null},{"fen":"1r6/p1kp4/7p/P7/1B2QP2/1P4P1/1R3P2/4K1R1 w - - 0 1","from":9,"to":10,"promo":null},{"fen":"5k2/8/p2r2p1/2RN4/7Q/P2K1N2/7P/R7 w - - 0 1","from":31,"to":63,"promo":null},{"fen":"1r4n1/p6P/n2p4/1Pp2k2/P1P5/1q2pP1P/4P2R/K4B2 b - - 0 1","from":40,"to":25,"promo":null},{"fen":"1k6/8/p3pQ2/2N5/1p1P4/1P1P4/P4PB1/2b1K1R1 w - - 0 1","from":45,"to":59,"promo":null},{"fen":"1r2k3/1P1n2b1/7r/qQ2N3/P1PP2p1/2B5/5K2/8 w - - 0 1","from":33,"to":51,"promo":null},{"fen":"3R4/5k2/7R/2PN1pp1/3p4/1P1BP1K1/3B4/8 w - - 0 1","from":19,"to":37,"promo":null},{"fen":"r1Q5/3B4/2R4p/pP1k4/4p2P/1P2P3/P7/4K3 w - - 0 1","from":58,"to":50,"promo":null},{"fen":"1nb1k3/rp3p1p/3R4/5Pp1/2p3P1/P4P1B/1B4KP/1N1Q2NR w - - 0 1","from":43,"to":59,"promo":null},{"fen":"8/5r2/1k1p4/5pp1/8/p3p3/4P3/3K4 b - - 0 1","from":53,"to":50,"promo":null},{"fen":"q1r3kr/8/2p1p2P/n6P/2p2Rp1/8/4N3/2B1KR2 w - - 0 1","from":29,"to":30,"promo":null},{"fen":"r3kb2/4pp2/5p2/8/1P4pr/8/8/4K2b b - - 0 1","from":31,"to":15,"promo":null},{"fen":"3k1b2/8/1r1p2p1/n4n2/8/2p4r/4K3/8 b - - 0 1","from":41,"to":9,"promo":null},{"fen":"4kB2/2p2p2/4r3/6R1/P1pqbK1P/8/8/8 b - - 0 1","from":27,"to":13,"promo":null},{"fen":"r2q3r/p2bb1pp/3pkp2/1Q6/8/2P3P1/P3BP1P/n1BK2NR w - - 0 1","from":12,"to":26,"promo":null},{"fen":"7r/k2ppr2/6pb/1b2Qp1p/5P1P/B1P1P3/P3N3/1R1K3R w - - 0 1","from":36,"to":33,"promo":null},{"fen":"5Q2/1r5k/1p2P2p/1N1P3P/p3P3/4B3/PN5R/R4K2 w - - 0 1","from":20,"to":27,"promo":null},{"fen":"1kr5/3Q4/p5p1/P1p2p2/2P2P1R/Bp4P1/3P4/1R2K3 w - - 0 1","from":1,"to":17,"promo":null},{"fen":"4R3/k6p/3R2p1/p7/2p4P/p7/P7/2K5 w - - 0 1","from":60,"to":52,"promo":null},{"fen":"7n/6b1/b2k4/1p1Pq3/5p2/KPN3nP/2P5/8 b - - 0 1","from":36,"to":18,"promo":null},{"fen":"7Q/3B3p/2p3k1/p2p2p1/1rP1PP2/NP6/P6q/R3K3 w - - 0 1","from":51,"to":60,"promo":null},{"fen":"r4b2/1b3k2/2n2p2/p3pp1P/1pP5/1P4p1/N1K1nq2/1R5R b - - 0 1","from":12,"to":18,"promo":null},{"fen":"rnb2kr1/1p2b2p/7p/3p4/Q1pqP1P1/3P1P1N/PP1N4/3RKB1R b - - 0 1","from":52,"to":31,"promo":null},{"fen":"5bkr/r2p3p/1p1qp3/8/P3b3/4BN1R/RP2P1P1/2K2B2 b - - 0 1","from":48,"to":50,"promo":null},{"fen":"4k3/3p1r2/b2b4/2p4P/P3P3/q6P/3R3p/7K b - - 0 1","from":53,"to":5,"promo":null},{"fen":"2k5/4Qp1r/1p2pp1p/p7/P1Bq4/7P/8/RNN1K2R w - - 0 1","from":26,"to":40,"promo":null},{"fen":"8/6k1/8/4N2p/4Q2N/7P/P4K2/1R5R w - - 0 1","from":28,"to":46,"promo":null},{"fen":"r1b1kb1r/pp3p2/3p2pp/2n5/P3nq1P/1P3P2/2P1P3/RNB2KR1 b - - 0 1","from":58,"to":23,"promo":null},{"fen":"3r2nr/p3p1k1/2P2p1b/1p3QNP/1P1P3P/2P3p1/PB2K1B1/R7 w - - 0 1","from":37,"to":46,"promo":null},{"fen":"Q2n1b2/p2kpp1r/8/5P2/2p1PBRP/5N2/PpP5/1R2KB2 w - - 0 1","from":1,"to":3,"promo":null},{"fen":"8/R1P1k3/b6B/5p1p/4p3/6P1/2PQP2P/2K2B1R w - - 0 1","from":50,"to":58,"promo":"n"},{"fen":"2k1r3/p4q1p/Pp1p4/6P1/1Q6/3P2PP/2r1n2K/1R6 b - - 0 1","from":53,"to":13,"promo":null},{"fen":"2b3k1/8/1P1p2P1/p6r/B1Pb4/5p2/7P/7K b - - 0 1","from":58,"to":23,"promo":null},{"fen":"3k3r/7p/Q6P/5N2/2P5/PP1PBB2/8/R3K3 w - - 0 1","from":40,"to":43,"promo":null},{"fen":"6k1/3bQ3/2p1p3/2P1P1P1/2pK2Pp/7P/1p5R/8 w - - 0 1","from":15,"to":13,"promo":null},{"fen":"5r1k/p7/2p1p2p/8/PP1p4/3bnP2/8/4KNr1 b - - 0 1","from":6,"to":5,"promo":null}];
+let pz=null;
+function pzDay(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);}
+function pzStore(){try{return JSON.parse(localStorage.getItem('nebulaPuzzles')||'{}');}catch(e){return {};}}
+function startPuzzle(i){
+  if(!pz)pz={saveCfg:{...cfg}};pz.i=i;pz.tries=0;
+  cfg.mode='2p';cfg.time=0;cfg.inc=0;
+  gameId++;_pid=0;S=loadFEN(PUZZLES[i].fen);hist=[];keys=[posKey(S)];over=null;clearSel();busy=false;aiThinking=false;
+  for(const [,m] of meshes)pieceGroup.remove(m);meshes.clear();syncMeshes();
+  clock={w:0,b:0};clockRunning=false;lastTiles.forEach(t=>t.visible=false);checkTile.visible=false;legalNow=legal(S);
+  $('nw').textContent=S.turn==='w'?'You':'Puzzle';$('nb').textContent=S.turn==='b'?'You':'Puzzle';
+  setView(S.turn,false);started=true;$('setup').classList.add('hide');$('endOv').classList.add('hide');updateHUD();
+  banner('MATE IN 2',CSS[S.turn],SIDE[S.turn]+' to move');
+}
+function pzWrong(){
+  pz.tries++;toast('NOT QUITE - TRY AGAIN','#ff8a7a');
+  if(pz.tries>=2){const sol=PUZZLES[pz.i],pc=loadFEN(sol.fen).b[sol.from];setTimeout(()=>toast('HINT: MOVE YOUR '+NAME[pc.t].toUpperCase(),'#ffd84a'),1000);}
+  setTimeout(()=>{if(pz&&!over&&!busy)undo();},900);
+}
+function puzzleStep(){
+  if(over)return;const n=hist.length,sol=PUZZLES[pz.i];
+  if(n===1){const m=hist[0].move;
+    if(m.from===sol.from&&m.to===sol.to&&(m.promo||null)===sol.promo){toast('GOOD MOVE','#35f0a0');
+      setTimeout(()=>{if(!pz||hist.length!==1||over)return;const r=bestMove(S,2),mm=r&&legalNow.find(x=>x.from===r.from&&x.to===r.to&&(x.promo||null)===(r.promo||null));if(mm)play(mm);},700);}
+    else pzWrong();}
+  else if(n===3)pzWrong();
+}
+function pzSolved(){const st=pzStore(),today=pzDay();if(st.last!==today){st.streak=(st.last===today-1?(st.streak||0):0)+1;st.last=today;}st.solved=(st.solved||0)+1;try{localStorage.setItem('nebulaPuzzles',JSON.stringify(st));}catch(e){}return st;}
 let aiW;
 function aiWorker(){if(aiW!==undefined)return aiW;try{const src=$('engine').textContent+'\nonmessage=e=>{const m=bestMove(e.data.s,e.data.level);postMessage(m?{from:m.from,to:m.to,promo:m.promo||null}:null);};';
   aiW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));}catch(e){aiW=null;}return aiW;}
 function maybeAI(){
+  if(pz){puzzleStep();return;}
   if(over||!isAI(S.turn))return;aiThinking=true;$('think').classList.remove('hidden');
   const gid=gameId, s0=S, t0=performance.now();
   const done=pick=>{const wait=Math.max(0,450-(performance.now()-t0));setTimeout(()=>{if(gid!==gameId||S!==s0)return;aiThinking=false;$('think').classList.add('hidden');
@@ -773,7 +847,7 @@ function undo(){
 }
 
 // ---------- save / restore ----------
-function saveGame(){try{if(!started||over){localStorage.removeItem('nebulaChessSave');return;}
+function saveGame(){if(pz)return;try{if(!started||over){localStorage.removeItem('nebulaChessSave');return;}
   localStorage.setItem('nebulaChessSave',JSON.stringify({cfg,clock,moves:hist.map(x=>({f:x.move.from,t:x.move.to,p:x.move.promo||null}))}));}catch(e){}}
 function loadSaved(){try{const d=JSON.parse(localStorage.getItem('nebulaChessSave')||'null');return d&&d.moves&&d.moves.length?d:null;}catch(e){return null;}}
 function restoreGame(d){
@@ -788,7 +862,7 @@ function restoreGame(d){
 // ---------- clock loop ----------
 function clockStep(now){
   if(!clockRunning||over||!cfg.time||busy||!$('setup').classList.contains('hide')||!$('promoOv').classList.contains('hide')||!$('setOv').classList.contains('hide')){lastTick=now;return;}
-  const dt=now-lastTick;lastTick=now;const c=S.turn;clock[c]-=dt;
+  const dt=Math.min(now-lastTick,300);lastTick=now;const c=S.turn;clock[c]-=dt;
   const sec=Math.ceil(clock[c]/1000);
   if(!warned30[c]&&clock[c]<30000&&cfg.time>=60){warned30[c]=true;SFX.warn();toast('⏱ 30 SECONDS',CSS[c]);}
   if(clock[c]<10000&&sec!==lastWarnSec[c]){
@@ -847,15 +921,20 @@ opts('oMode','mode',v=>{cfg.mode=v;$('aiOpts').classList.toggle('hidden',v!=='ai
 opts('oDiff','diff',v=>cfg.diff=+v);
 opts('oSide','side',v=>cfg.side=v);
 opts('oTime','time',v=>{const [t,i]=v.split(',').map(Number);cfg.time=t;cfg.inc=i;});
-$('start').onclick=()=>{ac();$('setup').classList.add('hide');newGame();};
+$('start').onclick=()=>{ac();if(pz){Object.assign(cfg,pz.saveCfg);pz=null;}$('setup').classList.add('hide');newGame();};
+$('startPz').onclick=()=>{ac();startPuzzle(pzDay()%PUZZLES.length);};
+$('nextPz').onclick=()=>{ac();startPuzzle((pz.i+1)%PUZZLES.length);};
 $('again').onclick=()=>{$('endOv').classList.add('hide');openSetup();};
 $('view').onclick=()=>$('endOv').classList.add('hide');
 function openSetup(){$('resume').classList.toggle('hidden',!(started&&!over));const sv=!started&&loadSaved();$('resumeSaved').classList.toggle('hidden',!sv);$('setup').classList.remove('hide');}
 $('bNew').onclick=openSetup;
+document.addEventListener('visibilitychange',()=>{lastTick=performance.now();});
 $('resume').onclick=()=>{$('setup').classList.add('hide');lastTick=performance.now();};
 $('resumeSaved').onclick=()=>{const d=loadSaved();$('setup').classList.add('hide');if(d)restoreGame(d);};
 $('bUndo').onclick=undo;
 $('bFlip').onclick=()=>setView(viewSide==='w'?'b':'w');
+function applyTilt(){document.documentElement.style.setProperty('--tilt',prefs.tilt+'deg');const t=$('tilt');if(t)t.value=prefs.tilt;const c=$('tiltCtl');if(c)c.classList.toggle('hidden',!view2D);}
+$('tilt').oninput=e=>{prefs.tilt=+e.target.value;applyTilt();};$('tilt').onchange=()=>savePrefs();
 $('bView').onclick=()=>{prefs.view=prefs.view==='2d'?'3d':'2d';savePrefs();applyPrefs();syncPrefButtons();toast(prefs.view==='2d'?'▦ 2D VIEW':'◆ 3D VIEW','#c8d6ff');};
 $('bSet').onclick=()=>{syncPrefButtons();drawArm=false;$('bDraw').textContent='Offer draw';$('pgnOut').classList.add('hidden');resignArm=false;$('bResign').textContent='Resign';$('setOv').classList.remove('hide');};
 $('setClose').onclick=()=>$('setOv').classList.add('hide');
@@ -887,15 +966,15 @@ function render2D(anim){
     let inner='';
     if(labelMode==='all')inner+=`<i class="co all">${FILES[f]}${r+1}</i>`;
     else if(labelMode==='edges'){if(col===0)inner+=`<i class="co rk">${r+1}</i>`;if(row===7)inner+=`<i class="co fl">${FILES[f]}</i>`;}
-    const p=S.b[s]; if(p)inner+=`<span class="pz ${p.c}" data-id="${p.id}">${GLYPH.b[p.t]}︎</span>`;
+    const p=S.b[s]; if(p)inner+=`<i class="shw"></i><span class="pz ${p.c}" data-id="${p.id}">${pieceSVG(p.t)}</span>`;
     if(targets.has(s))inner+=targets.get(s)?'<b class="ring"></b>':'<b class="dot"></b>';
     out+=`<div class="${cls}" data-s="${s}">${inner}</div>`;
   }
   B2.innerHTML=out;B2.classList.toggle('laball',labelMode==='all');
   if(anim){
     const slide=(id,from,to)=>{const el=B2.querySelector(`.pz[data-id="${id}"]`);if(!el)return;
-      el.style.transition='none';el.style.transform=`translate(${(col2(from)-col2(to))*100}%,${(row2(from)-row2(to))*100}%)`;el.getBoundingClientRect();
-      el.style.transition='transform .27s cubic-bezier(.3,.8,.3,1)';el.style.transform='';};
+      el.style.transition='none';el.style.translate=`${(col2(from)-col2(to))*100}% ${(row2(from)-row2(to))*100}%`;el.getBoundingClientRect();
+      el.style.transition='translate .27s cubic-bezier(.3,.8,.3,1)';el.style.translate='0 0';};
     slide(anim.p.id,anim.from,anim.to);
     if(anim.castle){const r=rankOf(anim.from);const rf=anim.castle==='K'?sq(7,r):sq(0,r),rt=anim.castle==='K'?sq(5,r):sq(3,r);const rk=S.b[rt];if(rk)slide(rk.id,rf,rt);}
   }
@@ -905,17 +984,22 @@ function shatter2D(s,color){let hh=`<div class="boom" style="background:radial-g
   for(let i=0;i<12;i++){const a=Math.random()*6.28,d=60+Math.random()*90;hh+=`<i class="shd" style="background:${i%3?color:'#fff'};--dx:${Math.cos(a)*d}%;--dy:${Math.sin(a)*d}%;--r:${Math.random()*540}deg"></i>`;}
   fx2(s,hh,750);}
 function shake2D(){const w=$('b2wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
-B2.addEventListener('pointerup',e=>{const c=e.target.closest('.sq');if(c){ac();onSquare(+c.dataset.s);}});
+B2.addEventListener('pointerup',e=>{let c=e.target.closest('.sq')||document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('sq'));if(!c)return;ac();
+  // a standing piece can cover the square behind it: if that square is the move target, use it
+  if(e.target.closest('.pz')&&sel>=0){const s0=+c.dataset.s;if(!selMoves.some(m=>m.to===s0)){const i=[...B2.children].indexOf(c),bh=B2.children[i-8];
+    if(bh&&e.clientY<c.getBoundingClientRect().top+2&&selMoves.some(m=>m.to===+bh.dataset.s))c=bh;}}
+  onSquare(+c.dataset.s);});
 
 // ---------- preferences ----------
-let prefs={view:'3d',labels:'edges',glow:'on',sound:true,auto:false,pieces:'neon',board:'marble'};
-try{Object.assign(prefs,JSON.parse(localStorage.getItem('nebulaChessPrefs')||'{}'));}catch(e){}
+let prefs={view:'2d',tilt:40,labels:'edges',glow:'on',sound:true,auto:false,pieces:'neon',board:'marble'};
+try{const sv=JSON.parse(localStorage.getItem('nebulaChessPrefs')||'{}');if(!sv.v25){sv.view='2d';sv.v25=1;}Object.assign(prefs,sv);}catch(e){}
+prefs.v25=1;
 function savePrefs(){try{localStorage.setItem('nebulaChessPrefs',JSON.stringify(prefs));}catch(e){}}
 let curLabels=null;
 function applyPrefs(){
-  view2D=prefs.view==='2d';
+  view2D=prefs.view==='2d';applyTilt();
   canvas.style.display=view2D?'none':'block';$('b2wrap').classList.toggle('hidden',!view2D);document.body.classList.toggle('flat',view2D);
-  $('bView').innerHTML=view2D?'◆<span>3D</span>':'▦<span>2D</span>';
+  $('bView').innerHTML=view2D?'◆<span>3D</span>':'▦<span>2.5D</span>';
   labelMode=prefs.labels;
   const bkey=labelMode+'|'+prefs.board;
   if(curLabels!==bkey){const old=boardMat.map;boardMat.map=marbleBoardTex(labelMode,prefs.board);boardMat.needsUpdate=true;if(old)old.dispose();curLabels=bkey;}
